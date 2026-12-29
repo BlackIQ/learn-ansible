@@ -147,3 +147,34 @@ Just use `upgrade` arg!
 ```shell
 ansible all -m apt -a upgrade=dist --become --ask-become-pass
 ```
+
+### 9. How ro play books?
+
+I made a file `install_zip.yml` and defined only install zip package.
+
+```shell
+ansible-playbook --ask-become-pass install_zip.yml
+```
+
+And the output is like this:
+
+```shell
+PLAY [all] *******************************************************************************************************************************************************************************************
+
+TASK [Gathering Facts] *******************************************************************************************************************************************************************************
+ok: [root@10.1.99.234]
+ok: [root@10.1.99.236]
+ok: [root@10.1.99.235]
+
+TASK [install zip package] ***************************************************************************************************************************************************************************
+changed: [root@10.1.99.235]
+changed: [root@10.1.99.236]
+changed: [root@10.1.99.234]
+
+PLAY RECAP *******************************************************************************************************************************************************************************************
+root@10.1.99.234           : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+root@10.1.99.235           : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+root@10.1.99.236           : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+```
+
+### 9.
