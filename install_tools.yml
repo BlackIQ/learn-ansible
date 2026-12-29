@@ -1,0 +1,24 @@
+---
+
+- hosts: all
+  tasks:
+
+  - name: update repositories
+    apt:
+      update_cache: yes
+
+  - name: install zip package
+    apt:
+      name: zip
+
+  - name: install unzip package
+    apt:
+      name: unzip
+
+  - name: install rar package
+    apt:
+      name: rar
+
+  - name: install unrar package
+    apt:
+      name: unrar
