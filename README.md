@@ -4,6 +4,8 @@ Just learning **Ansible**. Nothing much important is here.
 
 ## Steps
 
+Whatever I learn, I write here!
+
 ### 1. How to ping and test connections?
 
 Using `ansible all`:
@@ -97,3 +99,37 @@ ansible all -m gather_facts --limit root@10.1.99.234
 ```
 
 The limit just do the job on one host.
+
+### 5. Privilages
+
+For example you can run a command like `apt` but it needs **sudo** privilage.
+
+```shell
+ansible all -m apt
+```
+
+How to give privilage?
+
+```shell
+ansible all -m apt --become --ask-become-pass
+```
+
+For example let's update our packages with `-a`:
+
+```shell
+ansible all -m apt -a update_cache=true --become --ask-become-pass
+```
+
+The `update_cache` is an arg for module `apt`.
+
+### 6. Install a package for every host
+
+As we are using `apt` so let's install something
+
+```shell
+ansible all -m apt -a name=tree --become --ask-become-pass
+```
+
+Here we installed `tree` for every host!
+
+### 7.
