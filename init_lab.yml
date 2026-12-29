@@ -23,6 +23,10 @@
     apt:
       name: btop
 
+  - name: install htop package
+    apt:
+      name: htop
+
   - name: install make package
     apt:
       name: make
