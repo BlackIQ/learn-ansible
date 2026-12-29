@@ -17,7 +17,15 @@
   
   # Or with specefic version
 
-  - name: install fastfetch
+  - name: install zip
     apt:
-      name: fastfetch
+      name: zip
     when: ansible_distrobution_version == "26.04"
+
+
+  # Using version and distro
+
+  - name: install unzip
+    apt:
+      name: unzip
+    when: ansible_distrobution == "Ubuntu" and ansible_distrobution_version == "24.04"
