@@ -1,0 +1,20 @@
+---
+
+- name: Deploy Nginx
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Pull Nginx image
+      community.docker.docker_image_pull:
+        name: nginx
+        tag: stable
+
+    - name: Create and start Nginx container
+      community.docker.docker_container:
+        name: nginx
+        image: nginx:stable
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "80:80"

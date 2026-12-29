@@ -6,7 +6,6 @@
   - name: Update APT repositories
     ansible.builtin.apt:
       update_cache: yes
-      cache_valid_time: 3600
 
   - name: Install basic packages
     apt:
@@ -19,3 +18,4 @@
         - make
         - zip
         - unzip
+      state: present
