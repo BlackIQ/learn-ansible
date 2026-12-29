@@ -1,0 +1,7 @@
+---
+
+- hosts: all # Like the ad-hoc thing we used in `ansible things`
+  tasks:
+  - name: install zip package
+    apt:
+      name: zip
