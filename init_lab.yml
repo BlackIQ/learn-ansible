@@ -35,10 +35,6 @@
     apt:
       name: tree
 
-  - name: install unrar package
-    apt:
-      name: unrar
-
   - name: install zip package
     apt:
       name: zip
