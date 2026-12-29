@@ -132,4 +132,18 @@ ansible all -m apt -a name=tree --become --ask-become-pass
 
 Here we installed `tree` for every host!
 
-### 7.
+### 7. Multi args
+
+We can have many args. Just put them in " ". Example:
+
+```shell
+ansible all -m apt -a "name=tree state=latest" --become --ask-become-pass
+```
+
+### 8. Upgrade servers!
+
+Just use `upgrade` arg!
+
+```shell
+ansible all -m apt -a upgrade=dist --become --ask-become-pass
+```
