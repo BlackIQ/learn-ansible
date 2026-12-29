@@ -3,50 +3,19 @@
 - hosts: all
   tasks:
 
-  - name: update repositories
-    apt:
+  - name: Update APT repositories
+    ansible.builtin.apt:
       update_cache: yes
+      cache_valid_time: 3600
 
-  - name: install git package
+  - name: Install basic packages
     apt:
-      name: git
-
-  - name: install tmux package
-    apt:
-      name: tmux
-
-  - name: install net-tools package
-    apt:
-      name: net-tools
-
-  - name: install btop package
-    apt:
-      name: btop
-
-  - name: install htop package
-    apt:
-      name: htop
-
-  - name: install make package
-    apt:
-      name: make
-
-  - name: install tree package
-    apt:
-      name: tree
-
-  - name: install zip package
-    apt:
-      name: zip
-
-  - name: install unzip package
-    apt:
-      name: unzip
-
-  - name: install rar package
-    apt:
-      name: rar
-
-  - name: install unrar package
-    apt:
-      name: unrar
+      name:
+        - git
+        - tmux
+        - net-tools
+        - btop
+        - htop
+        - make
+        - zip
+        - unzip
