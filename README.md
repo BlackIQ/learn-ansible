@@ -218,4 +218,6 @@ root@10.1.99.235           : ok=6    changed=2    unreachable=0    failed=0    s
 root@10.1.99.236           : ok=6    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
-### 9.
+### 9. When!?
+
+Let's work on conditions. If we use 
