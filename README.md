@@ -4,7 +4,7 @@ Just learning **Ansible**. Nothing much important is here.
 
 ## Steps
 
-### How to ping and test connections?
+### 1. How to ping and test connections?
 
 Using `ansible all`:
 
@@ -22,9 +22,6 @@ The output:
 
 ```shell
 ➜  learn_ansible git:(main) ansible all -i inventory -m ping
-/opt/homebrew/Cellar/ansible/15.1.0/libexec/lib/python3.15/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
-  from cryptography.hazmat.primitives.asymmetric.dsa import (
-[WARNING]: Host 'root@10.1.99.236' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
 root@10.1.99.236 | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/bin/python3.12"
@@ -32,7 +29,6 @@ root@10.1.99.236 | SUCCESS => {
     "changed": false,
     "ping": "pong"
 }
-[WARNING]: Host 'root@10.1.99.235' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
 root@10.1.99.235 | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/bin/python3.12"
@@ -40,7 +36,6 @@ root@10.1.99.235 | SUCCESS => {
     "changed": false,
     "ping": "pong"
 }
-[WARNING]: Host 'root@10.1.99.234' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
 root@10.1.99.234 | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/bin/python3.12"
@@ -49,3 +44,56 @@ root@10.1.99.234 | SUCCESS => {
     "ping": "pong"
 }
 ```
+
+### 2. The Ansible Config
+
+You can make a file `ansible.cfg` like this:
+
+```cfg
+[defaults]
+inventory = inventory
+```
+
+It means the inventory is the inventory file. You may name it hosts or whatever. Just change it to `inventory = the_file`.
+
+So, then we can make our commands shorter.
+
+```shell
+ansible all -m ping
+```
+
+As you can see, we didn't specify the inventory file.
+
+### 3. List of hosts
+
+To see list of hosts, just run:
+
+```shell
+ansible all --list-hosts
+```
+
+And you get:
+
+```shell
+➜  learn_ansible git:(main) ✗ ansible all --list-hosts
+  hosts (3):
+    root@10.1.99.236
+    root@10.1.99.235
+    root@10.1.99.234
+```
+
+### 4. Gather Facts
+
+You can get information about hosts easily using `gather_facts` module. How?
+
+```shell
+ansible all -m gather_facts
+```
+
+The out output is so long and let's limit the hosts to 1:
+
+```shell
+ansible all -m gather_facts --limit root@10.1.99.234
+```
+
+The limit just do the job on one host.
