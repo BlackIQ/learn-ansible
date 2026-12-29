@@ -1,0 +1,25 @@
+---
+
+- hosts: all
+  tasks:
+
+  - name: update repositories
+    apt:
+      update_cache: yes
+    when: ansible_distribution == ["Ubuntu", "Debian"]
+
+  - name: install apache2 package
+    apt:
+      name: apache2
+    when: ansible_distribution == ["Ubuntu", "Debian"]
+
+  - name: update repositories
+    dnf:
+      update_cache: yes
+    when: ansible_distribution == "CentOS"
+
+  - name: install apache2 package
+    apt:
+      name: httpd
+    when: ansible_distribution == "CentOS"
+    
